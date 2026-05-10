@@ -68,8 +68,8 @@ export function useGetEmployee(
 
 export function useCreateEmployee() {
   return useMutation({
-    mutationFn: (vars: { data: Parameters<typeof api.createEmployee>[0] }) =>
-      api.createEmployee(vars.data),
+    mutationFn: (vars: Parameters<typeof api.createEmployee>[0]) =>
+      api.createEmployee(vars),
   });
 }
 
@@ -77,8 +77,10 @@ export function useUpdateEmployee() {
   return useMutation({
     mutationFn: (vars: {
       id: number;
-      data: Parameters<typeof api.updateEmployee>[1];
-    }) => api.updateEmployee(vars.id, vars.data),
+    } & Parameters<typeof api.updateEmployee>[1]) => {
+      const { id, ...data } = vars;
+      return api.updateEmployee(id, data);
+    },
   });
 }
 

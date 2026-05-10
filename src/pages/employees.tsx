@@ -84,7 +84,7 @@ export default function Employees() {
       const dataToSubmit = { ...values };
       if (!dataToSubmit.password) delete dataToSubmit.password;
       
-      updateMutation.mutate({ id: editingId, data: dataToSubmit as any }, {
+      updateMutation.mutate({ id: editingId, ...dataToSubmit as any }, {
         onSuccess: () => {
           toast.success("Pegawai berhasil diperbarui");
           queryClient.invalidateQueries({ queryKey: getListEmployeesQueryKey() });
@@ -97,7 +97,7 @@ export default function Employees() {
         form.setError("password", { message: "Password wajib untuk pegawai baru" });
         return;
       }
-      createMutation.mutate({ data: values as any }, {
+      createMutation.mutate( values as any,  {
         onSuccess: () => {
           toast.success("Pegawai berhasil ditambahkan");
           queryClient.invalidateQueries({ queryKey: getListEmployeesQueryKey() });
@@ -259,6 +259,15 @@ export default function Employees() {
                     <FormMessage />
                   </FormItem>
                 )} />
+                <FormField control={form.control} name="email" render={({ field }) => (
+  <FormItem className="col-span-2">
+    <FormLabel>Email</FormLabel>
+    <FormControl>
+      <Input type="email" placeholder="email@gmail.com" {...field} />
+    </FormControl>
+    <FormMessage />
+  </FormItem>
+)} />
                 <FormField control={form.control} name="role" render={({ field }) => (
                   <FormItem className="col-span-2">
                     <FormLabel>Hak Akses</FormLabel>
